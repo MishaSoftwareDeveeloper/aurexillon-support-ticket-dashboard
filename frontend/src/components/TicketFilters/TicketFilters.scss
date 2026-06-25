@@ -1,0 +1,49 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.ticket-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: $space-md;
+  flex-wrap: wrap;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  &__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $color-text-muted;
+  }
+
+  &__select {
+    padding: 8px $space-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-surface;
+    color: $color-text;
+    min-width: 160px;
+  }
+
+  &__reset {
+    margin-left: auto;
+  }
+
+  @include mobile {
+    &__field {
+      flex: 1 1 100%;
+    }
+
+    &__select {
+      width: 100%;
+    }
+
+    &__reset {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+}

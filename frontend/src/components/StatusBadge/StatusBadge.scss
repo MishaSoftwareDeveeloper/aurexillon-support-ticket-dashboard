@@ -1,0 +1,36 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.status-badge {
+  @include badge-base;
+
+  &--status-open {
+    background: $status-open-bg;
+    color: $status-open-text;
+  }
+
+  &--status-inProgress {
+    background: $status-in-progress-bg;
+    color: $status-in-progress-text;
+  }
+
+  &--status-resolved {
+    background: $status-resolved-bg;
+    color: $status-resolved-text;
+  }
+
+  &--priority-low {
+    background: $priority-low-bg;
+    color: $priority-low-text;
+  }
+
+  &--priority-medium {
+    background: $priority-medium-bg;
+    color: $priority-medium-text;
+  }
+
+  &--priority-high {
+    background: $priority-high-bg;
+    color: $priority-high-text;
+  }
+}

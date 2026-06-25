@@ -1,0 +1,16 @@
+@use '../../styles/variables' as *;
+
+.status-select {
+  padding: 6px $space-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  color: $color-text;
+  cursor: pointer;
+  min-width: 130px;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

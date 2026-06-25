@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $color-surface;
+
+  &__head {
+    background: $color-bg;
+  }
+
+  &__th {
+    text-align: left;
+    padding: $space-sm $space-md;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: $color-text-muted;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__row {
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__cell {
+    padding: $space-md;
+    vertical-align: middle;
+  }
+
+  &__title-link {
+    font-weight: 600;
+  }
+
+  // Mobile: turn each row into a stacked card
+  @include mobile {
+    display: block;
+
+    &__head {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+    }
+
+    &__row {
+      display: block;
+      margin-bottom: $space-md;
+      border: 1px solid $color-border;
+      border-radius: $radius-md;
+      box-shadow: $shadow-sm;
+      overflow: hidden;
+    }
+
+    &__cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: $space-md;
+      padding: $space-sm $space-md;
+      border-bottom: 1px solid $color-border;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &::before {
+        content: attr(data-label);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: $color-text-muted;
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.ticket-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__filters {
+    @include card;
+    padding: $space-md;
+  }
+
+  &__feedback {
+    margin: 0;
+  }
+
+  &__table-wrap {
+    @include card;
+    overflow: hidden;
+
+    @include mobile {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+  }
+}

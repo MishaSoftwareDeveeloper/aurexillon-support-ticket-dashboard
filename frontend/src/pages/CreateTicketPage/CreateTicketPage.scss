@@ -1,0 +1,28 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.create-ticket-page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  max-width: 640px;
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__back {
+    font-weight: 600;
+  }
+
+  &__feedback {
+    margin: 0;
+  }
+
+  &__card {
+    @include card;
+    padding: $space-lg;
+  }
+}

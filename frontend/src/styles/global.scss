@@ -1,0 +1,123 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: $color-text;
+  background: $color-bg;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: $color-text;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+// Shared building blocks reused across pages
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  padding: $space-sm $space-md;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: $color-primary;
+    color: $color-primary-contrast;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-dark;
+    }
+  }
+
+  &--secondary {
+    background: $color-surface;
+    border-color: $color-border;
+    color: $color-text;
+
+    &:hover:not(:disabled) {
+      background: $color-bg;
+    }
+  }
+}
+
+.feedback {
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+
+  &--success {
+    background: $color-success-bg;
+    color: $color-success-text;
+    border-color: $color-success-border;
+  }
+
+  &--error {
+    background: $color-error-bg;
+    color: $color-error-text;
+    border-color: $color-error-border;
+  }
+}
+
+.state-message {
+  padding: $space-xl $space-md;
+  text-align: center;
+  color: $color-text-muted;
+
+  &--error {
+    color: $color-error-text;
+  }
+}

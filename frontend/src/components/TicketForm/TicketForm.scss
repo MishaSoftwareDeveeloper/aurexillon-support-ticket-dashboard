@@ -1,0 +1,47 @@
+@use '../../styles/variables' as *;
+
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  &__label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  &__input,
+  &__textarea,
+  &__select {
+    padding: 10px $space-sm;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-surface;
+    color: $color-text;
+    width: 100%;
+
+    &[aria-invalid='true'] {
+      border-color: $color-error-border;
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+  }
+
+  &__error {
+    font-size: 0.82rem;
+    color: $color-error-text;
+  }
+
+  &__actions {
+    margin-top: $space-sm;
+  }
+}
